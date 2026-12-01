@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Last Refresh test page</title>
+    <style>
+      /* Hostile site CSS: the pill must ignore all of this. */
+      * { font-family: "Comic Sans MS", cursive !important; color: magenta !important; }
+      div { background: yellow !important; padding: 40px !important; }
+      body { max-width: 640px; margin: 2rem auto; line-height: 1.5; }
+      a { margin-right: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Last Refresh test page</h1>
+    <p>Runs the content script outside Chrome's extension system. Add <code>?age=</code> to fake an older page:</p>
+    <p>
+      <a href="?">fresh</a>
+      <a href="?age=20m">20m (ageing)</a>
+      <a href="?age=3h12m">3h 12m (stale)</a>
+      <a href="?age=52h">2d 4h (stale)</a>
+      <a href="?cached=5h">cached, 5h old</a>
+      <a href="?cached=nodate">cached, no Date</a>
+      <a href="?rule=1,5">site rule: stale after 5m</a>
+    </p>
+    <p>
+      <button id="push">In-app navigation (pushState)</button>
+      <button id="replace-same">replaceState, same URL</button>
+      <button id="hash">Hash change</button>
+      <button id="advance">Advance clock 10 min</button>
+    </p>
+    <p><a href="./options.html" target="_blank">Open test options page</a> (settings saved there apply here)</p>
+    <p><button id="fs">Toggle fullscreen (pill should hide)</button></p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

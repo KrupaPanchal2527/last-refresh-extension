@@ -1,0 +1,24 @@
+{
+  "name": "last-refresh-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/make-icons.mjs",
+    "store-assets": "node scripts/store-assets.mjs",
+    "package": "node scripts/package.mjs",
+    "test": "vitest run",
+    "test-page": "vite serve test-page --port 5174"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "3.0.0",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/chrome": "0.3.7",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "4.1.12"
+  }
+}

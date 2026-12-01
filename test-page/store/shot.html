@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Store screenshot</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; background: #18181b; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .head { height: 140px; display: flex; align-items: center; gap: 22px; padding: 0 80px; }
+  .head img { width: 52px; height: 52px; }
+  .head h1 { margin: 0; color: #fafafa; font-size: 40px; font-weight: 650; letter-spacing: -0.02em; }
+  .window { position: absolute; left: 80px; top: 140px; width: 1120px; height: 660px; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; box-shadow: 0 -10px 40px rgba(0,0,0,0.35); }
+  .bar { height: 44px; background: #e8e8e5; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #c9c9c4; }
+  .url { margin-left: 18px; flex: 1; max-width: 520px; height: 28px; border-radius: 14px; background: #fff; color: #6b6b70; font-size: 14px; display: flex; align-items: center; padding: 0 14px; }
+  /* Render the site at 1/1.5 size and scale it up, so the pill is big enough
+     to read when the store shrinks screenshots to 640x400. */
+  iframe { border: 0; width: 747px; height: 411px; display: block; transform: scale(1.5); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+  <div class="head"><img id="logo" alt="" /><h1 id="caption"></h1></div>
+  <div class="window"><div class="bar"><i></i><i></i><i></i><div class="url" id="url"></div></div><iframe id="frame"></iframe></div>
+<script type="module">
+  import logo from '../../assets/logo.svg';
+  document.getElementById('logo').src = logo;
+  const SCENES = {
+    stale: { caption: 'See how old the page in front of you is', url: 'app.ledgerly.example/revenue', src: 'site-dashboard.html?age=3h12m' },
+    cached: { caption: 'Catches old copies served from cache', url: 'harbordaily.example/markets', src: 'site-article.html?cached=5h' },
+    spa: { caption: 'Resets when an app switches view', url: 'app.ledgerly.example/reports', src: 'site-app.html?age=2h&nav=1' },
+    settings: { caption: 'Your own limits, site by site', url: 'Last Refresh settings', src: '../options.html', scrollTo: 'h-rules' },
+  };
+  const scene = SCENES[new URLSearchParams(location.search).get('scene')] ?? SCENES.stale;
+
+  // Seed the fake chrome.storage the pill and settings page read.
+  localStorage.clear();
+  localStorage.setItem('fake-chrome-storage-sync', JSON.stringify({
+    settings: {
+      defaults: { ageingAfterMin: 15, staleAfterMin: 120 },
+      siteRules: [
+        { pattern: 'dashboards.mycompany.com', ageingAfterMin: 5, staleAfterMin: 30 },
+        { pattern: 'status.mycompany.com', ageingAfterMin: 1, staleAfterMin: 5 },
+        { pattern: 'github.com/my-org', ageingAfterMin: 60, staleAfterMin: 480 },
+      ],
+      blocklist: ['chat.mycompany.com'],
+      position: 'bottom-right',
+    },
+  }));
+
+  document.getElementById('caption').textContent = scene.caption;
+  document.getElementById('url').textContent = scene.url;
+  const frame = document.getElementById('frame');
+  frame.src = scene.src;
+  if (scene.scrollTo) {
+    // Show the part of the page the caption is about.
+    frame.addEventListener('load', () => {
+      setTimeout(() => {
+        const target = frame.contentDocument.getElementById(scene.scrollTo);
+        frame.contentWindow.scrollTo(0, target.closest('section').offsetTop - 16);
+      }, 400);
+    });
+  }
+</script>
+</body>
+</html>

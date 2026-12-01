@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Last Refresh">
+  <!-- Same mark tuned for 16px and 32px: thicker ring, wider gaps, bolder hand,
+       so it doesn't blur into a blob in the toolbar. -->
+  <rect width="128" height="128" rx="28" fill="#18181b"/>
+  <g fill="none" stroke-width="20">
+    <path d="M68.87 24.3A40 40 0 0 1 100.82 79.63" stroke="#22c55e"/>
+    <path d="M95.95 88.07A40 40 0 0 1 32.05 88.07" stroke="#f59e0b"/>
+    <path d="M27.18 79.63A40 40 0 0 1 59.13 24.3" stroke="#ef4444"/>
+  </g>
+  <path d="M64 64L79 49" stroke="#fafafa" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="10" fill="#fafafa"/>
+</svg>
