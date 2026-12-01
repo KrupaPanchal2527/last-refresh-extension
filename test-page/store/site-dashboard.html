@@ -1,17 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><title>Ledgerly — Revenue</title><link rel="stylesheet" href="./site.css" /></head>
+<html lang="en"><head><meta charset="utf-8" /><title>Revenue · Ledgerly</title><link rel="stylesheet" href="./site.css" /></head>
 <body>
-  <div class="top"><span class="brand">Ledgerly</span><nav><span class="on">Revenue</span><span>Customers</span><span>Invoices</span><span>Reports</span></nav></div>
-  <main>
-    <h1>Revenue overview</h1>
-    <p class="sub">All regions · This quarter</p>
-    <div class="cards">
-      <div class="card"><div class="k">Revenue</div><div class="v">$1.284M</div><div class="d">+12.4% vs last quarter</div></div>
-      <div class="card"><div class="k">New customers</div><div class="v">342</div><div class="d">+8.1%</div></div>
-      <div class="card"><div class="k">Churn</div><div class="v">2.3%</div><div class="d neg">+0.4 pts</div></div>
-      <div class="card"><div class="k">Open invoices</div><div class="v">$86.2K</div><div class="d">17 invoices</div></div>
-    </div>
-    <div class="chart"><i style="height:38%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:81%"></i><i style="height:77%"></i><i class="hl" style="height:92%"></i></div>
-  </main>
+  <div class="app">
+    <nav class="side">
+      <div class="brand"><i></i>Ledgerly</div>
+      <a>Home</a><a class="on">Revenue</a><a>Customers</a><a>Invoices</a><a>Reports</a><a>Settings</a>
+      <div class="foot"><i></i>Finance team</div>
+    </nav>
+    <main class="content">
+      <div class="title"><h1>Revenue overview</h1><span class="live">Live</span><span class="range">This quarter ▾</span></div>
+      <p class="sub">All regions · figures update as payments settle</p>
+      <div class="cards">
+        <div class="card"><div class="k">Revenue</div><div class="v">$1.284M</div><div class="d">▲ 12.4% vs Q3</div></div>
+        <div class="card"><div class="k">New customers</div><div class="v">342</div><div class="d">▲ 8.1%</div></div>
+        <div class="card"><div class="k">Churn</div><div class="v">2.3%</div><div class="d neg">▲ 0.4 pts</div></div>
+        <div class="card"><div class="k">Open invoices</div><div class="v">$86.2K</div><div class="d">17 invoices</div></div>
+      </div>
+      <div class="panel">
+        <h2>Daily revenue <span>Oct – Dec</span></h2>
+        <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity="0.25"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#f0f1f3"><line x1="0" y1="30" x2="600" y2="30"/><line x1="0" y1="70" x2="600" y2="70"/><line x1="0" y1="110" x2="600" y2="110"/></g>
+          <path d="M0 120 L40 112 L80 116 L120 98 L160 104 L200 88 L240 92 L280 74 L320 80 L360 62 L400 68 L440 50 L480 56 L520 38 L560 44 L600 26 L600 150 L0 150 Z" fill="url(#g)"/>
+          <path d="M0 120 L40 112 L80 116 L120 98 L160 104 L200 88 L240 92 L280 74 L320 80 L360 62 L400 68 L440 50 L480 56 L520 38 L560 44 L600 26" fill="none" stroke="#6366f1" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+    </main>
+  </div>
   <script type="module" src="./pill-harness.ts"></script>
 </body></html>

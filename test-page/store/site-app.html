@@ -1,19 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><title>Ledgerly — Reports</title><link rel="stylesheet" href="./site.css" /></head>
+<html lang="en"><head><meta charset="utf-8" /><title>Reports · Ledgerly</title><link rel="stylesheet" href="./site.css" /></head>
 <body>
-  <div class="top"><span class="brand">Ledgerly</span><nav><span>Revenue</span><span>Customers</span><span>Invoices</span><span class="on">Reports</span></nav></div>
-  <main>
-    <h1>Reports</h1>
-    <p class="sub">Generated from live data</p>
-    <table>
-      <tr><th>Report</th><th>Owner</th><th>Period</th><th>Status</th></tr>
-      <tr><td>Quarterly revenue by region</td><td>Finance</td><td>Q4</td><td>Ready</td></tr>
-      <tr><td>Customer cohort retention</td><td>Growth</td><td>Last 12 months</td><td>Ready</td></tr>
-      <tr><td>Invoice ageing</td><td>Finance</td><td>This month</td><td>Ready</td></tr>
-      <tr><td>Pipeline forecast</td><td>Sales</td><td>Next quarter</td><td>Draft</td></tr>
-      <tr><td>Support volume</td><td>Support</td><td>This week</td><td>Ready</td></tr>
-      <tr><td>Expansion revenue</td><td>Growth</td><td>Q4</td><td>Ready</td></tr>
-    </table>
-  </main>
+  <div class="app">
+    <nav class="side">
+      <div class="brand"><i></i>Ledgerly</div>
+      <a>Home</a><a>Revenue</a><a>Customers</a><a>Invoices</a><a class="on">Reports</a><a>Settings</a>
+      <div class="foot"><i></i>Finance team</div>
+    </nav>
+    <main class="content">
+      <div class="title"><h1>Reports</h1><span class="range">+ New report</span></div>
+      <p class="sub">Generated from live data · 6 reports</p>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <table>
+          <tr><th>Report</th><th>Owner</th><th>Period</th><th>Status</th></tr>
+          <tr><td>Quarterly revenue by region</td><td><span class="who"><i style="background:#f59e0b"></i>Finance</span></td><td>Q4</td><td><span class="tag">Ready</span></td></tr>
+          <tr><td>Customer cohort retention</td><td><span class="who"><i style="background:#10b981"></i>Growth</span></td><td>Last 12 months</td><td><span class="tag">Ready</span></td></tr>
+          <tr><td>Invoice ageing</td><td><span class="who"><i style="background:#f59e0b"></i>Finance</span></td><td>This month</td><td><span class="tag run">Running</span></td></tr>
+          <tr><td>Pipeline forecast</td><td><span class="who"><i style="background:#6366f1"></i>Sales</span></td><td>Next quarter</td><td><span class="tag draft">Draft</span></td></tr>
+          <tr><td>Support volume</td><td><span class="who"><i style="background:#ec4899"></i>Support</span></td><td>This week</td><td><span class="tag">Ready</span></td></tr>
+          <tr><td>Expansion revenue</td><td><span class="who"><i style="background:#10b981"></i>Growth</span></td><td>Q4</td><td><span class="tag">Ready</span></td></tr>
+        </table>
+      </div>
+    </main>
+  </div>
   <script type="module" src="./pill-harness.ts"></script>
 </body></html>
