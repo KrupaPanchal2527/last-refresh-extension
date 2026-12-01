@@ -6,7 +6,7 @@ Everything the store needs is in this repo. The steps below are the parts only y
 
 1. **Test the store build in real Chrome.** Run `npm run package`. Then in `chrome://extensions`, remove any unpacked copy, unzip `release/last-refresh-<version>.zip` into a folder and **Load unpacked** that folder. Go through the checklist in `README.md`.
 2. **Pick the version.** The store version comes from `package.json` (currently `0.1.0`). Many people launch as `1.0.0`. Every later upload must have a higher version.
-3. **Put the privacy policy online.** The dashboard needs a public URL for `PRIVACY.md`. The simplest option is to push this repo to a public GitHub repository and use the file's link. Add your contact email or issue-tracker link at the bottom of `PRIVACY.md` first.
+3. **Privacy policy.** It lives in `docs/privacy.md` and GitHub Pages publishes it at https://krupapanchal2527.github.io/last-refresh-extension/privacy.html (Pages serves the `docs/` folder of `main`). Use that address in the dashboard: GitHub's normal file pages refuse automated link checkers, so the store reports them as unreachable.
 
 ## 1. Register as a Chrome Web Store developer
 
@@ -45,7 +45,7 @@ When the extension is approved, you can publish straight away or within 30 days 
 
 1. Bump `version` in `package.json`.
 2. Run `npm run package` and upload the new zip under the existing item. Run `npm run store-assets` first if the UI changed and you want fresh screenshots.
-3. If you change permissions, update the justifications and `PRIVACY.md` to match.
+3. If you change permissions, update the justifications and `docs/privacy.md` to match.
 
 ## Regenerating the graphics
 

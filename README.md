@@ -6,7 +6,7 @@ A Chrome extension that shows, on every page, how long ago its content was last 
 
 ## Publishing
 
-See [PUBLISHING.md](PUBLISHING.md). Store copy and graphics are in [`store/`](store/), and the privacy policy is [PRIVACY.md](PRIVACY.md).
+See [PUBLISHING.md](PUBLISHING.md). Store copy and graphics are in [`store/`](store/), and the privacy policy is [docs/privacy.md](docs/privacy.md), published at https://krupapanchal2527.github.io/last-refresh-extension/privacy.html.
 
 ## Develop
 

@@ -74,7 +74,7 @@ Shows how long ago the content of the current page was loaded or refreshed, so u
 
 **Data usage:** tick **none** of the data types. The extension processes page addresses and three HTTP headers locally to work out the page's age, but it doesn't collect them: nothing is sent to the developer or any third party. Then tick all three certifications (no selling or transferring data, no unrelated use, no creditworthiness use).
 
-**Privacy policy URL:** https://github.com/KrupaPanchal2527/last-refresh-extension/blob/main/PRIVACY.md
+**Privacy policy URL:** https://krupapanchal2527.github.io/last-refresh-extension/privacy.html
 
 ## Distribution tab
 
