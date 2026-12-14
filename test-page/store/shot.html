@@ -36,6 +36,9 @@
   .toolbar svg { width: 18px; height: 18px; fill: #5f6368; display: block; }
   .btn { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; flex: none; }
   .btn.dim svg { fill: #bdc1c6; }
+  .btn.pressed { background: #dfe3ea; }
+  .btn.pressed svg { fill: #1f1f1f; }
+  .head h1 { transition: opacity 200ms; }
   .omni { flex: 1; height: 28px; margin: 0 6px; border-radius: 14px; background: #eef1f6; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 10px; font-size: 13px; color: #1f1f1f; white-space: nowrap; overflow: hidden; }
   .omni svg { width: 15px; height: 15px; }
   .omni .url { flex: 1; overflow: hidden; text-overflow: ellipsis; }
@@ -56,7 +59,7 @@
     <div class="toolbar">
       <div class="btn"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></div>
       <div class="btn dim"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
-      <div class="btn"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
+      <div class="btn" id="reload"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
       <div class="omni">
         <svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
         <span class="url" id="url"></span>
@@ -102,6 +105,13 @@
       tab: ['L', '#6366f1', 'Reports · Ledgerly'], others: ['doc', 'mail', 'tracker'],
       src: 'site-app.html?age=2h&nav=1',
     },
+    // Driven frame by frame by scripts/demo-video.mjs through window.lrDemo.
+    demo: {
+      caption: 'Your dashboard says Live…',
+      host: 'app.ledgerly.example', path: '/revenue',
+      tab: ['L', '#6366f1', 'Revenue · Ledgerly'], others: ['mail', 'doc', 'news'],
+      src: 'site-dashboard.html',
+    },
     settings: {
       caption: 'Your own limits, site by site',
       chip: true, host: 'chrome-extension://', path: 'last-refresh/options.html',
@@ -145,6 +155,17 @@
 
   const frame = document.getElementById('frame');
   frame.src = scene.src;
+
+  const loaded = () => new Promise((done) => frame.addEventListener('load', () => setTimeout(done, 300), { once: true }));
+  const firstLoad = loaded();
+  window.lrDemo = {
+    ready: () => firstLoad,
+    caption: (text) => { document.getElementById('caption').textContent = text; },
+    setAge: (ms) => frame.contentWindow.lrSetAge(ms),
+    press: (on) => document.getElementById('reload').classList.toggle('pressed', on),
+    // A real reload, so the page's navigation type is "reload".
+    reload: () => { const next = loaded(); frame.contentWindow.location.reload(); return next; },
+  };
   if (scene.scrollTo) {
     // Show the part of the page the caption is about.
     frame.addEventListener('load', () => {

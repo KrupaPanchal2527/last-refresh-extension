@@ -11,7 +11,8 @@
     "store-assets": "node scripts/store-assets.mjs",
     "package": "node scripts/package.mjs",
     "test": "vitest run",
-    "test-page": "vite serve test-page --port 5174"
+    "test-page": "vite serve test-page --port 5174",
+    "demo-video": "node scripts/demo-video.mjs"
   },
   "devDependencies": {
     "@crxjs/vite-plugin": "3.0.0",

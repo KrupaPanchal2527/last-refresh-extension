@@ -14,7 +14,14 @@ const parse = (raw: string) => {
 
 const realNow = Date.now.bind(Date);
 const offset = parse(params.get('age') ?? '');
-Date.now = () => realNow() + offset;
+// Demo video: the recorder moves the clock with lrSetAge(ms). The pill
+// re-renders on window focus, so firing it shows the new age at once.
+let demoOffset = 0;
+Date.now = () => realNow() + offset + demoOffset;
+(window as unknown as { lrSetAge: (ms: number) => void }).lrSetAge = (ms) => {
+  demoOffset = ms;
+  window.dispatchEvent(new Event('focus'));
+};
 
 const cached = params.get('cached');
 const reply = cached

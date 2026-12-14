@@ -2,7 +2,16 @@
 
 # Last Refresh
 
-A Chrome extension that shows, on every page, how long ago its content was last refreshed. See [PLAN.md](PLAN.md) for the design.
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fdhjhikjjbihekmcbahpgdgacfljecbo?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/last-refresh/fdhjhikjjbihekmcbahpgdgacfljecbo?utm_source=github)
+[![Users](https://img.shields.io/chrome-web-store/users/fdhjhikjjbihekmcbahpgdgacfljecbo)](https://chromewebstore.google.com/detail/last-refresh/fdhjhikjjbihekmcbahpgdgacfljecbo?utm_source=github)
+
+A Chrome extension that shows, on every page, how long ago it was loaded, so you never act on stale data. It turns amber, then red, as a page gets old, catches old copies served from cache, and resets when web apps switch view.
+
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/last-refresh/fdhjhikjjbihekmcbahpgdgacfljecbo?utm_source=github)**. Free, no accounts, nothing leaves your browser.
+
+![A dashboard marked Live whose Last Refresh pill goes from green to amber to red as hours pass, then back to green after a reload](store/demo.gif)
+
+See [PLAN.md](PLAN.md) for the design.
 
 ## Publishing
 
@@ -16,6 +25,7 @@ npm run build        # outputs dist/
 npm test             # unit tests for the freshness logic
 npm run icons        # render assets/logo*.svg to public/icons/*.png
 npm run store-assets # render Chrome Web Store graphics into store/
+npm run demo-video   # record store/demo.mp4 and store/demo.gif (needs ffmpeg)
 npm run package      # build + zip for upload, into release/
 npm run test-page    # http://localhost:5174 — content script on a test page (?age=3h fakes an old page, ?cached=5h fakes a cache hit)
 ```
